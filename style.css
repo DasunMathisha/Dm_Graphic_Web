@@ -1,0 +1,83 @@
+/* Custom Variable Themes Configuration */
+:root {
+    --bg-color: #f8fafc;
+    --text-color: #0f172a;
+    --card-bg: rgba(255, 255, 255, 0.8);
+    --accent-color: #4f46e5; 
+    --accent-hover: #4338ca;
+}
+
+.dark {
+    --bg-color: #0a0a0a;
+    --text-color: #f8fafc;
+    --card-bg: #1f1f1f;
+    --accent-color: #00f0ff; 
+    --accent-hover: #00d8e6;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+/* Enforce Exact Rounded Visual Styles Across Device Windows */
+.custom-card {
+    border-radius: 28px !important;
+    background-color: var(--card-bg);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.pill-shape {
+    border-radius: 100px !important;
+}
+
+/* Glassmorphism & Accent Blurs for Service Components */
+@media (prefers-color-scheme: light) {
+    .custom-card {
+        backdrop-filter: blur(12px);
+    }
+}
+
+/* Shifting Motion Gradient Animation Blueprint */
+.animated-gradient-bg {
+    background: linear-gradient(-45deg, #4f46e5, #06b6d4, #0a0a0a, #1e1b4b);
+    background-size: 400% 400%;
+    animation: gradientMotion 15s ease infinite;
+}
+
+.dark .animated-gradient-bg {
+    background: linear-gradient(-45deg, #0a0a0a, #111827, #1e1b4b, #00f0ff);
+    background-size: 400% 400%;
+    animation: gradientMotion 12s ease infinite;
+}
+
+@keyframes gradientMotion {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Scroll Animation Transitions Setup */
+.reveal-fade {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.reveal-fade.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Typing Effect Caret Cursor Styles */
+.typing-cursor::after {
+    content: '|';
+    animation: blink 0.8s infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}

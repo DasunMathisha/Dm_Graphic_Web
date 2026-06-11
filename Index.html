@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Graphic Lanka | Interactive Agency Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="antialiased overflow-x-hidden">
+
+    <nav class="fixed top-0 w-full z-50 backdrop-blur-md bg-opacity-70 border-b border-gray-200/10 transition-all duration-300 px-6 py-4">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="#" class="text-2xl font-extrabold tracking-tight">
+                GRAPHIC<span class="text-indigo-600 dark:text-[--accent-color]">LANKA</span>
+            </a>
+            
+            <div class="hidden md:flex items-center space-x-8 font-medium">
+                <a href="#about" class="hover:text-indigo-500 dark:hover:text-[--accent-color] transition-colors">About</a>
+                <a href="#services" class="hover:text-indigo-500 dark:hover:text-[--accent-color] transition-colors">Services</a>
+                <a href="#workflow" class="hover:text-indigo-500 dark:hover:text-[--accent-color] transition-colors">Workflow</a>
+                <a href="#portfolio" class="hover:text-indigo-500 dark:hover:text-[--accent-color] transition-colors">Portfolio</a>
+                <a href="#contact" class="pill-shape bg-indigo-600 text-white dark:bg-[--accent-color] dark:text-black px-6 py-2.5 font-semibold text-sm hover:shadow-lg transition-all group">
+                    Get Quote <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+                </a>
+                
+                <button id="theme-toggle" class="p-2.5 pill-shape bg-gray-200 dark:bg-zinc-800 text-xl focus:outline-none transition-transform duration-500">
+                    <i id="theme-icon" class="fas fa-sun text-amber-500"></i>
+                </button>
+            </div>
+
+            <div class="flex items-center space-x-4 md:hidden">
+                <button id="theme-toggle-mobile" class="p-2 pill-shape bg-gray-200 dark:bg-zinc-800 text-lg">
+                    <i id="theme-icon-mobile" class="fas fa-sun text-amber-500"></i>
+                </button>
+                <button id="menu-btn" class="text-2xl focus:outline-none">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 w-full bg-white dark:bg-zinc-950 p-6 shadow-xl space-y-4 border-t border-gray-200/10 flex flex-col items-center">
+            <a href="#about" class="mobile-link text-lg">About</a>
+            <a href="#services" class="mobile-link text-lg">Services</a>
+            <a href="#workflow" class="mobile-link text-lg">Workflow</a>
+            <a href="#portfolio" class="mobile-link text-lg">Portfolio</a>
+            <a href="#contact" class="pill-shape bg-indigo-600 text-white dark:bg-[--accent-color] dark:text-black px-8 py-3 w-full text-center font-semibold">
+                Get Quote
+            </a>
+        </div>
+    </nav>
+
+    <section class="animated-gradient-bg min-h-screen flex items-center justify-center relative px-6 pt-20 text-white overflow-hidden">
+        <div class="absolute inset-0 bg-black/40 dark:bg-black/60 pointer-events-none"></div>
+        <div class="max-w-5xl mx-auto text-center relative z-10 space-y-6">
+            <span class="inline-block tracking-widest text-xs uppercase font-extrabold bg-white/20 backdrop-blur-md px-4 py-2 pill-shape">
+                WEB & GRAPHIC DESIGNING
+            </span>
+            <h1 class="text-4xl md:text-7xl font-extrabold uppercase tracking-tight max-w-4xl mx-auto leading-tight">
+                <span id="typing-hero" class="typing-cursor"></span>
+            </h1>
+            <p class="text-lg md:text-xl text-gray-200 max-w-2xl mx-auto font-light">
+                We craft disruptive digital experiences and distinct corporate visual identities that elevate your market presence in Sri Lanka and globally.
+            </p>
+            <div class="pt-4 flex flex-col sm:flex-row justify-center items-center gap-4">
+                <a href="#portfolio" class="pill-shape bg-white text-slate-900 font-bold px-8 py-4 shadow-xl hover:scale-105 transition-all text-center w-full sm:w-auto">
+                    View Portfolio
+                </a>
+                <a href="#services" class="pill-shape border-2 border-white/40 bg-white/10 backdrop-blur-md text-white font-semibold px-8 py-4 hover:bg-white/20 transition-all text-center w-full sm:w-auto group">
+                    Learn More <i class="fas fa-chevron-down ml-2 group-hover:translate-y-1 transition-transform"></i>
+                </a>
+            </div>
+        </div>
+        <div class="absolute bottom-0 left-0 right-0 h-24 bg-[var(--bg-color)] clip-path-wave" style="clip-path: ellipse(60% 100% at 50% 100%);"></div>
+    </section>
+
+    <section id="about" class="py-24 px-6 max-w-7xl mx-auto reveal-fade">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-7 space-y-6">
+                <div class="flex items-center space-x-3 text-indigo-600 dark:text-[--accent-color]">
+                    <span class="h-1 w-8 bg-current pill-shape"></span>
+                    <span class="font-bold uppercase tracking-wider text-sm">What We Can Do</span>
+                </div>
+                <h2 class="text-3xl md:text-5xl font-extrabold tracking-tight">
+                    Fusing Raw Creativity with High-Performance Technology
+                </h2>
+                <p class="text-gray-600 dark:text-gray-400 text-lg leading-relaxed">
+                    Graphic Lanka has established a reputation for driving design excellence. We transform complex strategic brand challenges into functional design identities and digital architecture that seamlessly scales. Whether shaping shelf-ready package formats or engineering comprehensive web software frameworks, we deliver.
+                </p>
+            </div>
+            
+            <div class="lg:col-span-5 custom-card shadow-xl border border-gray-200/50 dark:border-zinc-800 p-8 text-center flex flex-col justify-center items-center group relative overflow-hidden">
+                <div class="absolute -right-10 -bottom-10 text-slate-100 dark:text-zinc-900 text-9xl font-black select-none pointer-events-none transition-transform group-hover:scale-110 duration-700">12</div>
+                <span class="text-7xl md:text-8xl font-black text-indigo-600 dark:text-[--accent-color] tracking-tight block">12+</span>
+                <span class="text-xl font-bold uppercase tracking-widest mt-2 block">Years Experience</span>
+                <p class="text-sm text-gray-500 mt-3 relative z-10">Of continuous innovation, trusted by leading enterprises and emerging disruptive brands nationwide.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="py-24 bg-gray-100/50 dark:bg-zinc-950 px-6">
+        <div class="max-w-7xl mx-auto space-y-16">
+            <div class="text-center space-y-4 max-w-2xl mx-auto reveal-fade">
+                <span class="text-indigo-600 dark:text-[--accent-color] font-bold uppercase tracking-widest text-sm block">Our Capabilities</span>
+                <h2 class="text-3xl md:text-5xl font-extrabold tracking-tight">Comprehensive Creative Solutions</h2>
+            </div>
+
+            <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="custom-card p-8 border border-transparent hover:border-indigo-500/30 dark:hover:border-[--accent-color]/30 hover:-translate-y-2 hover:shadow-2xl flex flex-col justify-between group reveal-fade">
+                    <div class="space-y-4">
+                        <div class="w-14 h-14 rounded-2xl bg-indigo-500/10 dark:bg-[--accent-color]/10 flex items-center justify-center text-2xl text-indigo-600 dark:text-[--accent-color]">
+                            <i class="fas fa-bezier-curve"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold">Branding</h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">
+                            Crafting coherent corporate logos, extensive color guidelines, precise typography styling, and robust brand identities that make modern statements.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="custom-card p-8 border border-transparent hover:border-indigo-500/30 dark:hover:border-[--accent-color]/30 hover:-translate-y-2 hover:shadow-2xl flex flex-col justify-between group reveal-fade">
+                    <div class="space-y-4">
+                        <div class="w-14 h-14 rounded-2xl bg-indigo-500/10 dark:bg-[--accent-color]/10 flex items-center justify-center text-2xl text-indigo-600 dark:text-[--accent-color]">
+                            <i class="fas fa-box-open"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold">Label & Packaging</h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">
+                            Innovative Structural design blueprints coupled with shelf-ready commercial graphics built explicitly to maximize consumer attention on commercial rows.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="custom-card p-8 border border-transparent hover:border-indigo-500/30 dark:hover:border-[--accent-color]/30 hover:-translate-y-2 hover:shadow-2xl flex flex-col justify-between group reveal-fade">
+                    <div class="space-y-4">
+                        <div class="w-14 h-14 rounded-2xl bg-indigo-500/10 dark:bg-[--accent-color]/10 flex items-center justify-center text-2xl text-indigo-600 dark:text-[--accent-color]">
+                            <i class="fas fa-palette"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold">Creative Design</h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">
+                            Bespoke modern vectors, promotional media assets, brochures, banners, and bespoke fine corporate layouts designed to command focus.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="custom-card p-8 border border-transparent hover:border-indigo-500/30 dark:hover:border-[--accent-color]/30 hover:-translate-y-2 hover:shadow-2xl flex flex-col justify-between group reveal-fade">
+                    <div class="space-y-4">
+                        <div class="w-14 h-14 rounded-2xl bg-indigo-500/10 dark:bg-[--accent-color]/10 flex items-center justify-center text-2xl text-indigo-600 dark:text-[--accent-color]">
+                            <i class="fas fa-laptop-code"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold">Web & E-Commerce</h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">
+                            High-conversion digital storefronts and reactive single page architectures engineered with elegant modern framework technologies.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="custom-card p-8 border border-transparent hover:border-indigo-500/30 dark:hover:border-[--accent-color]/30 hover:-translate-y-2 hover:shadow-2xl flex flex-col justify-between group reveal-fade">
+                    <div class="space-y-4">
+                        <div class="w-14 h-14 rounded-2xl bg-indigo-500/10 dark:bg-[--accent-color]/10 flex items-center justify-center text-2xl text-indigo-600 dark:text-[--accent-color]">
+                            <i class="fas fa-desktop"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold">Software for Mac/Win</h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">
+                            Targeted desktop environment applications featuring seamless installation profiles, optimized system access, and native performance capabilities.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="custom-card p-8 border border-transparent hover:border-indigo-500/30 dark:hover:border-[--accent-color]/30 hover:-translate-y-2 hover:shadow-2xl flex flex-col justify-between group reveal-fade">
+                    <div class="space-y-4">
+                        <div class="w-14 h-14 rounded-2xl bg-indigo-500/10 dark:bg-[--accent-color]/10 flex items-center justify-center text-2xl text-indigo-600 dark:text-[--accent-color]">
+                            <i class="fas fa-bullhorn"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold">Digital Marketing</h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">
+                            Data-driven Search Engine Optimization (SEO), structured social media campaigns, and targeted placement strategies planned to expand market outreach.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="workflow" class="py-24 px-6 max-w-7xl mx-auto">
+        <div class="space-y-16">
+            <div class="text-center space-y-4 max-w-2xl mx-auto reveal-fade">
+                <span class="text-indigo-600 dark:text-[--accent-color] font-bold uppercase tracking-widest text-sm block">How We Operate</span>
+                <h2 class="text-3xl md:text-5xl font-extrabold tracking-tight">Our 4-Step Pipeline</h2>
+                <p class="text-sm text-gray-500">Click any process card below to review concrete pipeline milestones.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div data-step="1" class="workflow-card custom-card p-8 border border-gray-200/50 dark:border-zinc-900 hover:scale-105 cursor-pointer relative overflow-hidden group text-center reveal-fade">
+                    <div class="absolute top-2 right-4 text-6xl font-black text-gray-200/30 dark:text-zinc-800/50 group-hover:scale-110 transition-transform">01</div>
+                    <div class="text-3xl text-indigo-600 dark:text-[--accent-color] mb-4"><i class="fas fa-clipboard-list"></i></div>
+                    <h4 class="text-xl font-bold tracking-tight">Your Requirement</h4>
+                    <p class="text-xs text-gray-500 mt-2">Discovery, design research, and parameter scoping phases.</p>
+                </div>
+
+                <div data-step="2" class="workflow-card custom-card p-8 border border-gray-200/50 dark:border-zinc-900 hover:scale-105 cursor-pointer relative overflow-hidden group text-center reveal-fade">
+                    <div class="absolute top-2 right-4 text-6xl font-black text-gray-200/30 dark:text-zinc-800/50 group-hover:scale-110 transition-transform">02</div>
+                    <div class="text-3xl text-indigo-600 dark:text-[--accent-color] mb-4"><i class="fas fa-file-invoice-dollar"></i></div>
+                    <h4 class="text-xl font-bold tracking-tight">Estimated & Advance Payment</h4>
+                    <p class="text-xs text-gray-500 mt-2">Transparent cost auditing and financial clearance protocols.</p>
+                </div>
+
+                <div data-step="3" class="workflow-card custom-card p-8 border border-gray-200/50 dark:border-zinc-900 hover:scale-105 cursor-pointer relative overflow-hidden group text-center reveal-fade">
+                    <div class="absolute top-2 right-4 text-6xl font-black text-gray-200/30 dark:text-zinc-800/50 group-hover:scale-110 transition-transform">03</div>
+                    <div class="text-3xl text-indigo-600 dark:text-[--accent-color] mb-4"><i class="fas fa-users-gear"></i></div>
+                    <h4 class="text-xl font-bold tracking-tight">Work with Team</h4>
+                    <p class="text-xs text-gray-500 mt-2">Iterative creative sprints with continuous client alignment.</p>
+                </div>
+
+                <div data-step="4" class="workflow-card custom-card p-8 border border-gray-200/50 dark:border-zinc-900 hover:scale-105 cursor-pointer relative overflow-hidden group text-center reveal-fade">
+                    <div class="absolute top-2 right-4 text-6xl font-black text-gray-200/30 dark:text-zinc-800/50 group-hover:scale-110 transition-transform">04</div>
+                    <div class="text-3xl text-emerald-500 mb-4"><i class="fas fa-circle-check"></i></div>
+                    <h4 class="text-xl font-bold tracking-tight">Happy Customer</h4>
+                    <p class="text-xs text-gray-500 mt-2">Production deployment optimization and lifecycle launch phase.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio" class="py-24 bg-gray-100/50 dark:bg-zinc-950 px-6">
+        <div class="max-w-7xl mx-auto space-y-16">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 reveal-fade">
+                <div class="space-y-2">
+                    <span class="text-indigo-600 dark:text-[--accent-color] font-bold uppercase tracking-widest text-sm block">Our Archive</span>
+                    <h2 class="text-3xl md:text-5xl font-extrabold tracking-tight">Some of Designs We Did</h2>
+                </div>
+                <p class="text-gray-500 max-w-md text-sm">
+                    A curated catalog showcasing robust corporate frameworks, distinct retail physical packaging shapes, and responsive layout projects.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="custom-card overflow-hidden group border border-gray-200/30 dark:border-zinc-800 relative bg-zinc-800 reveal-fade">
+                    <div class="aspect-video w-full bg-gradient-to-tr from-indigo-900 to-indigo-700 flex items-center justify-center relative transition-transform duration-500 group-hover:scale-105">
+                        <i class="fas fa-cubes text-white/20 text-6xl absolute"></i>
+                        <span class="text-white/40 text-xs tracking-widest uppercase font-mono">Project Alpha</span>
+                    </div>
+                    <div class="p-6 bg-[var(--card-bg)] relative z-10 flex justify-between items-center">
+                        <div>
+                            <h5 class="font-bold text-lg">Project Alpha</h5>
+                            <p class="text-xs text-gray-500">Corporate Branding Identity</p>
+                        </div>
+                        <span class="w-10 h-10 pill-shape bg-gray-200 dark:bg-zinc-800 flex items-center justify-center text-sm group-hover:bg-indigo-600 group-hover:text-white dark:group-hover:bg-[--accent-color] dark:group-hover:text-black transition-colors">
+                            <i class="fas fa-arrow-up-right-from-square"></i>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="custom-card overflow-hidden group border border-gray-200/30 dark:border-zinc-800 relative bg-zinc-800 reveal-fade">
+                    <div class="aspect-video w-full bg-gradient-to-tr from-cyan-900 to-cyan-700 flex items-center justify-center relative transition-transform duration-500 group-hover:scale-105">
+                        <i class="fas fa-box text-white/20 text-6xl absolute"></i>
+                        <span class="text-white/40 text-xs tracking-widest uppercase font-mono">Project Beta</span>
+                    </div>
+                    <div class="p-6 bg-[var(--card-bg)] relative z-10 flex justify-between items-center">
+                        <div>
+                            <h5 class="font-bold text-lg">Project Beta</h5>
+                            <p class="text-xs text-gray-500">Retail Label & Commercial Packaging</p>
+                        </div>
+                        <span class="w-10 h-10 pill-shape bg-gray-200 dark:bg-zinc-800 flex items-center justify-center text-sm group-hover:bg-indigo-600 group-hover:text-white dark:group-hover:bg-[--accent-color] dark:group-hover:text-black transition-colors">
+                            <i class="fas fa-arrow-up-right-from-square"></i>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="custom-card overflow-hidden group border border-gray-200/30 dark:border-zinc-800 relative bg-zinc-800 reveal-fade">
+                    <div class="aspect-video w-full bg-gradient-to-tr from-purple-900 to-purple-700 flex items-center justify-center relative transition-transform duration-500 group-hover:scale-105">
+                        <i class="fas fa-globe text-white/20 text-6xl absolute"></i>
+                        <span class="text-white/40 text-xs tracking-widest uppercase font-mono">Project Gamma</span>
+                    </div>
+                    <div class="p-6 bg-[var(--card-bg)] relative z-10 flex justify-between items-center">
+                        <div>
+                            <h5 class="font-bold text-lg">Project Gamma</h5>
+                            <p class="text-xs text-gray-500">E-Commerce Web Architecture</p>
+                        </div>
+                        <span class="w-10 h-10 pill-shape bg-gray-200 dark:bg-zinc-800 flex items-center justify-center text-sm group-hover:bg-indigo-600 group-hover:text-white dark:group-hover:bg-[--accent-color] dark:group-hover:text-black transition-colors">
+                            <i class="fas fa-arrow-up-right-from-square"></i>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="custom-card overflow-hidden group border border-gray-200/30 dark:border-zinc-800 relative bg-zinc-800 reveal-fade">
+                    <div class="aspect-video w-full bg-gradient-to-tr from-amber-900 to-amber-700 flex items-center justify-center relative transition-transform duration-500 group-hover:scale-105">
+                        <i class="fas fa-code text-white/20 text-6xl absolute"></i>
+                        <span class="text-white/40 text-xs tracking-widest uppercase font-mono">Project Delta</span>
+                    </div>
+                    <div class="p-6 bg-[var(--card-bg)] relative z-10 flex justify-between items-center">
+                        <div>
+                            <h5 class="font-bold text-lg">Project Delta</h5>
+                            <p class="text-xs text-gray-500">Windows & Mac Custom Software</p>
+                        </div>
+                        <span class="w-10 h-10 pill-shape bg-gray-200 dark:bg-zinc-800 flex items-center justify-center text-sm group-hover:bg-indigo-600 group-hover:text-white dark:group-hover:bg-[--accent-color] dark:group-hover:text-black transition-colors">
+                            <i class="fas fa-arrow-up-right-from-square"></i>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="custom-card overflow-hidden group border border-gray-200/30 dark:border-zinc-800 relative bg-zinc-800 reveal-fade">
+                    <div class="aspect-video w-full bg-gradient-to-tr from-emerald-900 to-emerald-700 flex items-center justify-center relative transition-transform duration-500 group-hover:scale-105">
+                        <i class="fas fa-chart-line text-white/20 text-6xl absolute"></i>
+                        <span class="text-white/40 text-xs tracking-widest uppercase font-mono">Project Epsilon</span>
+                    </div>
+                    <div class="p-6 bg-[var(--card-bg)] relative z-10 flex justify-between items-center">
+                        <div>
+                            <h5 class="font-bold text-lg">Project Epsilon</h5>
+                            <p class="text-xs text-gray-500">Digital Marketing Campaign</p>
+                        </div>
+                        <span class="w-10 h-10 pill-shape bg-gray-200 dark:bg-zinc-800 flex items-center justify-center text-sm group-hover:bg-indigo-600 group-hover:text-white dark:group-hover:bg-[--accent-color] dark:group-hover:text-black transition-colors">
+                            <i class="fas fa-arrow-up-right-from-square"></i>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="custom-card overflow-hidden group border border-gray-200/30 dark:border-zinc-800 relative bg-zinc-800 reveal-fade">
+                    <div class="aspect-video w-full bg-gradient-to-tr from-rose-900 to-rose-700 flex items-center justify-center relative transition-transform duration-500 group-hover:scale-105">
+                        <i class="fas fa-wand-magic-sparkles text-white/20 text-6xl absolute"></i>
+                        <span class="text-white/40 text-xs tracking-widest uppercase font-mono">Project Zeta</span>
+                    </div>
+                    <div class="p-6 bg-[var(--card-bg)] relative z-10 flex justify-between items-center">
+                        <div>
+                            <h5 class="font-bold text-lg">Project Zeta</h5>
+                            <p class="text-xs text-gray-500">Creative Editorial Design</p>
+                        </div>
+                        <span class="w-10 h-10 pill-shape bg-gray-200 dark:bg-zinc-800 flex items-center justify-center text-sm group-hover:bg-indigo-600 group-hover:text-white dark:group-hover:bg-[--accent-color] dark:group-hover:text-black transition-colors">
+                            <i class="fas fa-arrow-up-right-from-square"></i>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact" class="pt-24 pb-12 px-6 border-t border-gray-200/10 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 pb-16">
+            <div class="lg:col-span-5 space-y-6">
+                <a href="#" class="text-3xl font-black uppercase tracking-tight">
+                    GRAPHIC<span class="text-indigo-600 dark:text-[--accent-color]">LANKA</span>
+                </a>
+                <p class="text-gray-500 text-sm leading-relaxed max-w-sm">
+                    Redefining functional brand identity architectures and modern software integration engineering frameworks across Sri Lanka.
+                </p>
+                <div class="flex space-x-4">
+                    <a href="#" class="w-10 h-10 pill-shape bg-gray-200 dark:bg-zinc-800 flex items-center justify-center hover:bg-indigo-600 hover:text-white dark:hover:bg-[--accent-color] dark:hover:text-black transition-all"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="w-10 h-10 pill-shape bg-gray-200 dark:bg-zinc-800 flex items-center justify-center hover:bg-indigo-600 hover:text-white dark:hover:bg-[--accent-color] dark:hover:text-black transition-all"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="w-10 h-10 pill-shape bg-gray-200 dark:bg-zinc-800 flex items-center justify-center hover:bg-indigo-600 hover:text-white dark:hover:bg-[--accent-color] dark:hover:text-black transition-all"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+
+            <div class="lg:col-span-7 custom-card border border-gray-200/50 dark:border-zinc-900 p-8 space-y-6">
+                <h4 class="text-2xl font-bold tracking-tight">Initiate an Agency Brief</h4>
+                <form class="grid grid-cols-1 md:grid-cols-2 gap-4" onsubmit="event.preventDefault();">
+                    <input type="text" placeholder="Corporate Name" class="pill-shape bg-gray-100 dark:bg-zinc-900 text-sm px-5 py-3.5 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:focus:ring-[--accent-color] border border-transparent">
+                    <input type="email" placeholder="Email Address" class="pill-shape bg-gray-100 dark:bg-zinc-900 text-sm px-5 py-3.5 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:focus:ring-[--accent-color] border border-transparent">
+                    <textarea placeholder="Describe your project criteria..." class="md:col-span-2 rounded-[24px] bg-gray-100 dark:bg-zinc-900 text-sm px-5 py-3.5 h-28 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:focus:ring-[--accent-color] border border-transparent resize-none"></textarea>
+                    <button type="submit" class="md:col-span-2 pill-shape bg-indigo-600 text-white dark:bg-[--accent-color] dark:text-black font-bold p-4 hover:shadow-lg transition-all text-sm uppercase tracking-wider group">
+                        Transmit Brief Specification <i class="fas fa-paper-plane ml-2 group-hover:translate-x-1 transition-transform"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="pt-8 border-t border-gray-200/10 flex flex-col sm:flex-row justify-between items-center text-xs text-gray-500 gap-4">
+            <p>&copy; 2026 Graphic Lanka. All Rights Reserved. Engineered with precision.</p>
+            <div class="flex space-x-6">
+                <a href="#" class="hover:underline">Privacy Statement</a>
+                <a href="#" class="hover:underline">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <div id="workflow-modal" class="fixed inset-0 z-50 flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300 px-6">
+        <div id="modal-backdrop" class="absolute inset-0 bg-black/60 backdrop-blur-sm"></div>
+        <div class="custom-card max-w-lg w-full bg-white dark:bg-zinc-900 p-8 relative z-10 transform scale-95 transition-transform duration-300 shadow-2xl border border-gray-200/20">
+            <button id="modal-close-btn" class="absolute top-6 right-6 w-8 h-8 pill-shape bg-gray-100 dark:bg-zinc-800 flex items-center justify-center text-sm hover:bg-rose-500 hover:text-white transition-colors">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="space-y-4">
+                <span class="text-xs font-bold uppercase tracking-widest text-indigo-500 dark:text-[--accent-color] block">Workflow Pipeline Target</span>
+                <h3 id="modal-title" class="text-2xl font-black tracking-tight">Step Title</h3>
+                <p id="modal-body" class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">Detailed procedural explanation placeholder text.</p>
+                <button id="modal-ack-btn" class="w-full mt-4 pill-shape bg-gray-100 dark:bg-zinc-800 py-3 text-sm font-semibold hover:bg-gray-200 dark:hover:bg-zinc-700 transition-colors">
+                    Acknowledge & Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
