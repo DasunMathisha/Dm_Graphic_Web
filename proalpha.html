@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Graphic Design Production Portfolio</title>
+    <!-- GSAP Core and ScrollTrigger Engine -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <style>
+        :root {
+            --bg-dark: #0a0a0c;
+            --text-light: #f5f5f7;
+            --accent-glow: #3a3a43;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", Roboto, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Fixed Navigation Overlay HUD */
+        .hud-navigation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            pointer-events: none;
+        }
+
+        .brand-logo {
+            font-weight: 900;
+            font-size: 1.1rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            pointer-events: auto;
+        }
+
+        .contact-trigger {
+            padding: 12px 26px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 50px;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            color: var(--text-light);
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            pointer-events: auto;
+        }
+
+        .contact-trigger:hover {
+            background: var(--text-light);
+            color: var(--bg-dark);
+            transform: scale(1.05);
+        }
+
+        /* Timeline Tracker Line */
+        .scroll-progress-container {
+            position: fixed;
+            left: 40px;
+            top: 50%;
+            transform: translateY(-50%);
+            height: 200px;
+            width: 1px;
+            background: rgba(255, 255, 255, 0.1);
+            z-index: 100;
+        }
+
+        .scroll-progress-bar {
+            width: 100%;
+            height: 0%;
+            background: linear-gradient(to bottom, #fff, var(--bg-dark));
+        }
+
+        /* Immersive Fixed Visual Showcase Window */
+        .showcase-viewport {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 1;
+            pointer-events: none;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            perspective: 1200px;
+        }
+
+        /* The core frame showcasing your graphic assets */
+        .design-portal-frame {
+            width: 32vw;
+            height: 42vw; /* Maintained layout aspect ratio optimized for poster/social grids */
+            max-width: 480px;
+            max-height: 640px;
+            border-radius: 16px;
+            background: #111115;
+            box-shadow: 0 60px 120px rgba(0, 0, 0, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            position: relative;
+            overflow: hidden;
+            transform-style: preserve-3d;
+        }
+
+        /* Layout Stack container keeping all asset slots perfectly on top of each other */
+        .image-render-stack {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .design-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transform: scale(1.15);
+            transition: transform 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+            background-size: cover;
+            background-position: center;
+        }
+
+        .design-slide.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Fallback placeholder stylings if local images aren't present yet */
+        .placeholder-art {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border: 2px dashed rgba(255,255,255,0.05);
+        }
+
+        /* Ambient atmospheric light dynamic emitter behind frame */
+        .ambient-backlight {
+            position: absolute;
+            width: 140%;
+            height: 140%;
+            top: -20%;
+            left: -20%;
+            background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 65%);
+            filter: blur(40px);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Section Layout Mechanics for Scrolling Elements */
+        .scroll-timeline {
+            position: relative;
+            width: 100%;
+            z-index: 2;
+        }
+
+        .narrative-block {
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 0 8% 0 10%;
+        }
+
+        /* Alternates visual text distribution side layout left-to-right */
+        .narrative-block.right-aligned {
+            justify-content: flex-end;
+            padding: 0 10% 0 8%;
+        }
+
+        .text-wrap-card {
+            max-width: 400px;
+            opacity: 0;
+            transform: translateY(60px) rotateX(10deg);
+            will-change: transform, opacity;
+        }
+
+        .meta-category {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            background: linear-gradient(90deg, #fff, rgba(255,255,255,0.4));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 16px;
+        }
+
+        .text-wrap-card h2 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+
+        .text-wrap-card p {
+            font-size: 1.05rem;
+            line-height: 1.65;
+            color: #8e8e93;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HUD Overlay Component Container -->
+    <header class="hud-navigation">
+        <div class="brand-logo">Design.Studio</div>
+        <button class="contact-trigger">Get In Touch</button>
+    </header>
+
+    <!-- Scroll Track Gauge -->
+    <div class="scroll-progress-container">
+        <div class="scroll-progress-bar" id="trackBar"></div>
+    </div>
+
+    <!-- Central Showcase Processing Canvas Workspace Overlay Layout -->
+    <main class="showcase-viewport">
+        <div class="design-portal-frame" id="portalContainer">
+            <div class="ambient-backlight" id="bgGlow"></div>
+            
+            <div class="image-render-stack" id="imageStack">
+                
+                <!-- Slide 01 Design Sample Asset -->
+                <!-- TIP: To use your own graphics, change background-image to url('your-image.jpg') -->
+                <div class="design-slide active" style="background-image: url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=800&auto=format&fit=crop');">
+                    <!-- If background-image fails, placeholder text shows -->
+                    <div class="placeholder-art"></div> 
+                </div>
+
+                <!-- Slide 02 Design Sample Asset -->
+                <div class="design-slide" style="background-image: url('https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?q=80&w=800&auto=format&fit=crop');">
+                    <div class="placeholder-art"></div>
+                </div>
+
+                <!-- Slide 03 Design Sample Asset -->
+                <div class="design-slide" style="background-image: url('https://images.unsplash.com/photo-1614850523459-c2f4c699c52e?q=80&w=800&auto=format&fit=crop');">
+                    <div class="placeholder-art"></div>
+                </div>
+
+                <!-- Slide 04 Design Sample Asset -->
+                <div class="design-slide" style="background-image: url('https://images.unsplash.com/photo-1620641788421-7a1c342ea42e?q=80&w=800&auto=format&fit=crop');">
+                    <div class="placeholder-art"></div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Structural Scrolling Content Triggers Layer -->
+    <div class="scroll-timeline">
+        
+        <!-- Project Slide 1 Content Point Section -->
+        <section class="narrative-block" data-slide-index="0" data-glow-color="rgba(94, 92, 230, 0.15)">
+            <div class="text-wrap-card">
+                <p class="meta-category">Brand Identity / 01</p>
+                <h2>Cybernetic Avant Garde.</h2>
+                <p>A comprehensive social visual ecosystem balancing bold editorial layout choices with technical metadata elements for futuristic streetwear branding.</p>
+            </div>
+        </section>
+
+        <!-- Project Slide 2 Content Point Section -->
+        <section class="narrative-block right-aligned" data-slide-index="1" data-glow-color="rgba(255, 55, 95, 0.15)">
+            <div class="text-wrap-card">
+                <p class="meta-category">Poster Design / 02</p>
+                <h2>Abstract Geometric Form.</h2>
+                <p>Exploring complex chroma distortions and structural 3D typography grids to create an striking, high-impact event promotional asset series.</p>
+            </div>
+        </section>
+
+        <!-- Project Slide 3 Content Point Section -->
+        <section class="narrative-block" data-slide-index="2" data-glow-color="rgba(48, 209, 88, 0.15)">
+            <div class="text-wrap-card">
+                <p class="meta-category">Digital Campaign / 03</p>
+                <h2>Liquid Modernism Concept.</h2>
+                <p>A fluid social campaign focusing on dynamic composition structures, bold asset presentation layouts, and striking contrast treatment styles.</p>
+            </div>
+        </section>
+
+        <!-- Project Slide 4 Content Point Section -->
+        <section class="narrative-block right-aligned" data-slide-index="3" data-glow-color="rgba(191, 90, 242, 0.15)">
+            <div class="text-wrap-card">
+                <p class="meta-category">Editorial Cover / 04</p>
+                <h2>Minimalist Chaos Layout.</h2>
+                <p>Breaking conventional layout guidelines through chaotic text styling paired with ultra-minimalist whitespace control principles.</p>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        // Mount ScrollTrigger plugins to GSAP core library
+        gsap.registerPlugin(ScrollTrigger);
+
+        const portalContainer = document.getElementById('portalContainer');
+        const bgGlow = document.getElementById('bgGlow');
+        const designSlides = document.querySelectorAll('.design-slide');
+        const narrativeBlocks = document.querySelectorAll('.narrative-block');
+
+        // Linear scroll timeline tracking bar engine linkage
+        gsap.to("#trackBar", {
+            height: "100%",
+            ease: "none",
+            scrollTrigger: {
+                start: "top top",
+                end: "bottom bottom",
+                scrub: true
+            }
+        });
+
+        // Intro animation when layout first paints onto screen environment
+        gsap.fromTo(portalContainer, 
+            { opacity: 0, y: 100, scale: 0.9, rotateX: -15 },
+            { opacity: 1, y: 0, scale: 1, rotateX: 0, duration: 1.8, ease: "power4.out" }
+        );
+
+        // Map and process each active layout zone
+        narrativeBlocks.forEach((block, index) => {
+            const cardElement = block.querySelector('.text-wrap-card');
+            const colorTone = block.getAttribute('data-glow-color');
+
+            // Text blocks dynamic animation sequence setup
+            gsap.to(cardElement, {
+                opacity: 1,
+                y: 0,
+                rotateX: 0,
+                duration: 1,
+                ease: "power3.out",
+                scrollTrigger: {
+                    trigger: block,
+                    start: "top 65%",
+                    end: "bottom 35%",
+                    toggleActions: "play reverse play reverse"
+                }
+            });
+
+            // Tracking configuration switches for updating underlying images
+            ScrollTrigger.create({
+                trigger: block,
+                start: "top 50%",
+                end: "bottom 50%",
+                onEnter: () => updateShowcaseVisuals(index, colorTone),
+                onEnterBack: () => updateShowcaseVisuals(index, colorTone)
+            });
+        });
+
+        // Engine handler driving physical properties transformations and image swaps
+        function updateShowcaseVisuals(activeIndex, activeColor) {
+            // Step A: Update rendering image active stack item visibility transitions
+            designSlides.forEach((slide, idx) => {
+                if(idx === activeIndex) {
+                    slide.classList.add('active');
+                } else {
+                    slide.classList.remove('active');
+                }
+            });
+
+            // Step B: Structural perspective micro-skew modifications depending on section row index
+            let rotationTilt = activeIndex % 2 === 0 ? 6 : -6;
+            let translationalShift = activeIndex % 2 === 0 ? 15 : -15;
+
+            gsap.to(portalContainer, {
+                rotationY: rotationTilt,
+                x: translationalShift,
+                z: 10,
+                duration: 1.2,
+                ease: "power3.out"
+            });
+
+            // Step C: Update Ambient Backglow color arrays matching the active piece
+            gsap.to(bgGlow, {
+                background: `radial-gradient(circle, ${activeColor} 0%, transparent 70%)`,
+                duration: 1
+            });
+        }
+
+        // Mouse Move dynamic physical tilting interaction mechanics setup
+        window.addEventListener('mousemove', (e) => {
+            const horizontalRatio = (e.clientX / window.innerWidth) - 0.5;
+            const verticalRatio = (e.clientY / window.innerHeight) - 0.5;
+
+            // Micro adjustments applying rotation tracking logic targeting elements safely
+            gsap.to(portalContainer, {
+                rotationY: horizontalRatio * 15,
+                rotationX: verticalRatio * -15,
+                duration: 0.8,
+                ease: "power2.out",
+                overwrite: "auto"
+            });
+        });
+    </script>
+</body>
+</html>
